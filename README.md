@@ -2,7 +2,7 @@
 
 # Automated Theorem Generator Δ1
 
-**User Manual v1.2.1**
+**User Manual v1.9.0**
 
 ## System Requirements
 
