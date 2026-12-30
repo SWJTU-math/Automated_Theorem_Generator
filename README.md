@@ -351,20 +351,4 @@ When `"enable_modal_logic": true` is configured in `app_config.json`, the system
 *   Modal operators can be immediately preceded by the negation symbol `~`, e.g., `~[]p` and `~<>p`.
 *   All generated TPTP file outputs will preserve the `[]` and `<>` notation for modal logic.
 
-### Launching & Distributing Modal Logic Version
-
-1. **Direct Launch & Testing**
-   * Edit `app_config.json` in the root directory and ensure `"enable_modal_logic": true` is included.
-   * Run the application:
-     ```bash
-     python -m app.main
-     ```
-   * The application UI will automatically switch to modal logic tabs (Modal Propositional, Modal First-Order, Modal Higher-Order).
-
-2. **Packaging & Distribution**
-   * When packaging using the build script, add the `--modal` flag. For example, to package a version using Version 2 icon (`resources/icon2.png`):
-     ```bash
-     python build_final_pyarmor.py --version 2 --modal
-     ```
-   * The build script will automatically inject `"enable_modal_logic": true` into `app_config.json` and bind the Version 2 icon into the executable.
 
