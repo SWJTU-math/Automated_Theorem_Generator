@@ -16,30 +16,28 @@ The Automated Theorem Generator is a tool based on the Triangle Standard Contrad
 
 ## Version Description
 
-- **Δ1 Version:** The Automated Theorem Generator is a tool based on the Triangle Standard Contradiction Separation, deduction by triangle standard contradiction based on standard extension.
+- **Δ1 Version:** A theorem generator based on Triangle Standard Contradiction Separation. The fill strategy of this version differs from other versions; the specific differences are not covered in this manual.
 
 ## Features
 
-- **Dual Input Mode Support**
-  - **Literal Mode:** Traditional literal input, such as `p(a);~q(f(X))`. Supports function terms, such as `f(a)`, `g(X,Y)`. Outputs CNF (Conjunctive Normal Form) format.
-    - The literal notation may be interpreted uniformly in either a first-order or a higher-order setting. In practical use, the same symbol-writing method can therefore be shared by first-order and higher-order readings of the generated theorems.
-    - Literal-mode input itself is not restricted to a specific semantic framework. The program imposes syntactic and consistency checks, but does not fix a particular semantics for literal-mode input.
-  - **Formula Mode - New Feature:** Supports logical formula input in TPTP fof format.
-    - Supports quantifiers: universal quantifier `![X]:` and existential quantifier `?[X]:`.
-    - Supports logical connectives: conjunction `&`, disjunction `|`, implication `=>`.
-    - Supports complex formula structures, such as `![X]: (p(X) => q(X))`.
-    - Outputs FOF (First-Order Formula) format.
-  - **Propositional Mode:** Supports propositional literals and propositional formulas.
-    - Supports propositional variables and their negations.
-    - Supports conjunction `&`, disjunction `|`, and implication `=>` under the current propositional-mode constraints.
-    - Can generate theorems in propositional logical form.
-    - Outputs FOF-style theorem clauses based on propositional inputs.
-  - **THF Mode - Higher-Order Logic Support:** Supports logical formula input in TPTP thf format.
-    - Supports typed higher-order expressions with explicit type declarations.
-    - Supports existentially closed higher-order formulas using the THF syntax of TPTP.
-    - The current THF input support is explicitly limited to the standard Henkin-semantics setting.
-    - The current automated THF generator is intentionally restricted to an ATP-friendly second-order fragment.
-    - Outputs THF (Typed Higher-Order Form) format.
+- **Multi-Input Mode Support**
+  - **Propositional Logic**
+    - **Literal Mode:** Supports pure literal input of propositional variables and their negations (e.g., `p; ~q`). Can generate theorems in propositional logical form. Outputs FOF-style theorem clauses based on propositional inputs.
+    - **Formula Mode:** Supports propositional formulas combined with conjunction `&`, disjunction `|`, and implication `=>` under the current propositional-mode constraints.
+  - **First-Order Logic**
+    - **Literal Mode:** Traditional literal input, such as `p(a);~q(f(X))`. Supports function terms, such as `f(a)`, `g(X,Y)`. Outputs CNF (Conjunctive Normal Form) format. The program imposes syntactic and consistency checks, but does not fix a particular semantics for literal-mode input.
+    - **Formula Mode:** Supports logical formula input in TPTP fof format.
+      - Supports quantifiers: universal quantifier `![X]:` and existential quantifier `?[X]:`.
+      - Supports logical connectives: conjunction `&`, disjunction `|`, implication `=>`.
+      - Supports complex formula structures, such as `![X]: (p(X) => q(X))`.
+      - Outputs FOF (First-Order Formula) format.
+  - **Higher-Order Logic**
+    - **Literal Mode:** The literal notation may be interpreted uniformly in either a first-order or a higher-order setting. The same symbol-writing method is shared by first-order and higher-order readings of the generated theorems.
+    - **Formula (THF) Mode:** Supports TPTP thf format, outputting THF (Typed Higher-Order Form).
+      - Supports typed higher-order expressions with explicit type declarations.
+      - Supports existentially closed higher-order formulas using the THF syntax of TPTP.
+      - The current THF input support is explicitly limited to the standard Henkin-semantics setting.
+      - The current automated THF generator is intentionally restricted to an ATP-friendly second-order fragment.
 - **Enhanced Input Validation System**
   - Comprehensive Character Detection: Automatically detects and prompts for full-width characters.
   - Parentheses Matching Verification: Ensures all parentheses are correctly matched.
@@ -69,12 +67,17 @@ The Automated Theorem Generator is a tool based on the Triangle Standard Contrad
 
 ### Input Mode Switching
 
-In the Generator tab of the application, you can switch input modes through the "Input Mode" dropdown menu:
+In the Generator tab of the application, you can switch input modes by combining the Logic Type tabs and the mode radio buttons below them:
 
-- **Literal Mode:** Literal input mode.
-- **Formula Mode:** New formula input mode.
-- **Propositional Mode:** Propositional input mode.
-- **THF Mode:** Typed higher-order input mode under standard Henkin semantics.
+1. **Propositional**
+   - **Literal** (Propositional Literal Mode)
+   - **Formula** (Propositional Formula Mode)
+2. **First-Order**
+   - **Literal** (First-Order Literal Mode)
+   - **Formula** (First-Order Formula Mode)
+3. **Higher-Order**
+   - **Literal** (Higher-Order Literal Mode)
+   - **Formula** (THF Formula Mode under standard Henkin semantics)
 
 ### Literal Mode Input Rules
 
@@ -170,44 +173,44 @@ In the Generator tab of the application, you can switch input modes through the 
   - Invalid (same variable on both sides of implication): `p => p`
   - Invalid (conflicting implications): `p => q; q => p`
 
-### THF Mode Input Rules
+### Higher-Order Formula (THF) Mode Tutorial & Rules
 
-- **Input Format**
-  - THF mode uses TPTP thf (typed higher-order form) syntax.
-  - THF mode is intended for input Henkin and Kripke semantics.
-  - Input may contain both type declarations and higher-order formulas.
-  - Type declarations follow the TPTP style `symbol: type`, for example:
-    - `int: $tType`
-    - `p1: int > (int > $o) > $o`
-  - Formulas should be written as THF formulas rather than wrapped `thf(...)` statements when entered manually in the generator input box.
-  - Multiple inputs are separated by semicolons `;`.
-- **Supported THF Fragment in the Current Generator**
-  - The current automated THF generator is intentionally restricted to a second-order fragment that is more suitable for automated theorem provers.
-  - Each generated predicate contains:
-    - Zero, one, or two first-order object arguments of the same base type.
-    - Exactly one predicate argument of type `(T > $o)`.
-  - Each generated formula is existentially closed and uses only `?`, `&`, and `|`.
-  - Each generated formula contains at most one top-level conjunction or disjunction.
-  - Lambda abstraction `^` is not generated automatically.
-  - Function-type arguments such as `(int > int)` are not generated automatically.
-- **THF Mode Rules**
-  - THF input is intended to be read Henkin and Kripke semantics.
-  - Type declarations should be placed before the formulas that use the declared symbols.
-  - Variable names in formulas should start with uppercase letters.
-  - Constant, function, and predicate names should start with lowercase letters.
-  - All symbol applications must match their declared arities and types.
-  - Only half-width characters are allowed.
-- **THF Mode Examples**
-  - Type declarations:
-    - `int: $tType`
-    - `p1: int > (int > $o) > $o`
-    - `q1: int > $o`
-  - Formula:
-    - `? [X: int, P: int > $o] : ((p1 @ X @ P) | (p1 @ X @ P))`
-  - Invalid (symbol used before declaration in exported THF problems):
-    - using `p1` in a formula before a declaration for `p1` is provided
-  - Invalid (over-application):
-    - if `q1: int > $o`, then `((q1 @ X) @ X)` is invalid
+The THF (Typed Higher-Order Form) mode allows you to generate theorems using higher-order logic. The THF mode in this program is explicitly limited to standard Henkin semantics.
+
+**1. Declare Base Types**
+Before writing higher-order formulas, you must declare the base types you intend to use. Use `$tType` to define them.
+- For example, to define a type named `int`: `int: $tType;`
+
+**2. Declare Constants and Functions**
+Declare constants or functions that belong to those types.
+- Constant: `c1: int;`
+- Unary function: `f1: int > int;`
+
+**3. Declare Higher-Order Predicates**
+THF mode allows predicates to take other predicates as arguments. The Boolean type is represented by `$o` in TPTP.
+- First-order predicate (takes one `int`, returns boolean): `q1: int > $o;`
+- Higher-order predicate (takes an `int` and a predicate `int > $o`, returns boolean): `p1: int > (int > $o) > $o;`
+
+**4. Write Higher-Order Formulas**
+After declaring the types, you can write formulas. Formulas must be existentially closed, and use `@` for function/predicate application.
+- Example: `? [X: int, P: int > $o] : ((p1 @ X @ P) | (p1 @ X @ P))`
+
+**Comprehensive Example**
+You can directly copy and paste the following text into the formula input box (separated by semicolons):
+```text
+int: $tType;
+p1: int > (int > $o) > $o;
+q1: int > $o;
+? [X: int, P: int > $o] : ((p1 @ X @ P) | (p1 @ X @ P));
+? [Y: int, Q: int > $o] : ((p1 @ Y @ Q) & (p1 @ Y @ Q))
+```
+
+**Input Rules and Constraints**
+- Multiple inputs are separated by semicolons `;`. Formulas should be written directly as THF statements in the input box, without the full `thf(...)` wrapper.
+- Type declarations must be placed before the formulas that use the declared symbols. Using a symbol before declaring it will be considered invalid when exporting problems.
+- Variable names should start with uppercase letters; constant, function, and predicate names should start with lowercase letters.
+- All symbol applications must match their declared arities and types. For example, if `q1: int > $o`, then `((q1 @ X) @ X)` is an over-application and will be rejected.
+- **Supported THF Fragment**: The current automated THF generator is intentionally restricted to an ATP-friendly second-order fragment. It automatically generates one first-order object argument and one predicate argument of type `(T > $o)`, and does not automatically generate lambda abstractions `^`.
 
 ## Validation Rules
 
@@ -246,34 +249,38 @@ In the Generator tab of the application, you can switch input modes through the 
 ## How to Use
 
 - **Switching Input Modes**
-  1. In the "Generator" tab, find the "Input Mode" dropdown menu.
-  2. Select "Literal Mode", "Formula Mode", "Propositional Mode", or "THF Mode".
-  3. The input area and prompt text will update accordingly.
-- **Using Literal Mode**
-  1. Select "Literal Mode".
+  1. In the "Generator" tab, find the Logic Type tabs at the top (Propositional, First-Order, Higher-Order).
+  2. Click the desired logic type, then select the corresponding mode (Literal, Formula) from the radio buttons below.
+  3. The input area, prompt text, and generation buttons will update accordingly.
+
+- **Using First-Order / Higher-Order Literal Mode**
+  1. Select the First-Order or Higher-Order tab, then select Literal.
   2. Enter multiple literals separated by semicolons, for example: `p(a); ~q(b); r(f(X)); s(g(Y), Z)`.
   3. The program automatically parses and validates all inputs, displaying detailed error messages if validation fails.
-  4. Literal-mode input is not tied to a dedicated semantics restriction by the program; it may be used in different logical settings provided that the formal input rules are satisfied.
-- **Using Formula Mode**
-  1. Select "Formula Mode".
+
+- **Using First-Order Formula Mode**
+  1. Select the First-Order tab, then select Formula.
   2. Enter multiple formulas separated by semicolons, for example: `p(X);![Y]: q(Y) => r(Y);?[Z]: s(Z) | t(Z)`.
-  3. The program automatically parses and validates all inputs, including the new FOF constraints, displaying detailed error messages if validation fails.
+  3. The program automatically parses and validates all inputs, including the FOF constraints, displaying detailed error messages if validation fails.
+
 - **Using Propositional Mode**
-  1. Select "Propositional Mode".
-  2. Enter multiple propositional literals or formulas separated by semicolons, for example: `p; ~q; (r | ~s); (~t => u)`.
-  3. The program automatically parses and validates all inputs according to the current propositional-mode constraints, displaying detailed error messages if validation fails.
-- **Using THF Mode**
-  1. Select "THF Mode".
+  1. Select the Propositional tab.
+  2. Select Literal to input propositional literals (e.g., `p; ~q`), or select Formula to input propositional formulas (e.g., `(r | ~s); (~t => u)`).
+  3. The program automatically parses and validates all inputs according to the current propositional-mode constraints.
+
+- **Using THF Formula Mode**
+  1. Select the Higher-Order tab, then select Formula (THF).
   2. Enter type declarations and THF formulas separated by semicolons.
   3. Use this mode only for THF input intended under standard Henkin semantics.
   4. Place the necessary type declarations before the formulas that use those symbols.
-  5. Use TPTP THF notation for typed variables and higher-order application, for example: `int: $tType; p1: int > (int > $o) > $o; ? [X: int, P: int > $o] : (p1 @ X @ P)`.
-  6. The program automatically validates declaration structure, existential closure, and application arity before theorem generation.
-- **Automated Input of Literals or Formulas**
-  - **Literals:** In "Literal Mode", click the "Automated Literals Generator" button. Use the "Literals Count" selector to specify the number of literals to generate (2-1000). The program will automatically fill the input area, including: unique predicate names; following correct syntax rules; including random variables (`X`, `Y`, `Z`, etc.) and constants (`a`, `b`, `c`, etc.); random negation assignments; passing all validation rules.
-  - **Formulas:** In "Formula Mode", click the "Automated Formulas Generator" button. Use the "Formulas Count" selector to specify the number of formulas to generate (2-1000). The program will automatically fill the input area, including: random atomic formulas or quantified formulas; including random variables, constants, and function terms; passing all validation rules, including the FOF constraints.
-  - **Propositional Formulas:** In "Propositional Mode", click the "Automated Propositional Generator" button. Use the "Propositions Count" selector to specify the number of literals or formulas to generate (2-1000). The program will automatically fill the input area with propositional inputs that satisfy the current propositional-mode constraints and can be used to generate propositional-form theorems.
-  - **THF Formulas:** In "THF Mode", click the "THF Formulas Generator" button. Use the "THF Formulas Count" selector to specify the number of formulas to generate (2-1000). The program will automatically fill the input area with type declarations and ATP-friendly second-order THF formulas that satisfy the current THF constraints.
+  5. The program automatically validates declaration structure, existential closure, and application arity before theorem generation.
+
+- **Automated Input Generation**
+  - **First-Order / Higher-Order Literals:** In the First-Order or Higher-Order Literal mode, click "Automated Literals Generator". Select the number to generate (2-1000). The program automatically fills the input area with random predicates, variables, constants, and negations.
+  - **First-Order Formulas:** In the First-Order Formula mode, click "Automated Formulas Generator". Select the number to generate. The program automatically fills the input area with random atomic or quantified FOF formulas passing all validation rules.
+  - **Propositional Literals:** In the Propositional Literal mode, click "Automated Propositional Literals Generator". The program automatically generates propositional literal inputs.
+  - **Propositional Formulas:** In the Propositional Formula mode, click "Automated Propositional Generator". The program automatically generates propositional formulas that satisfy the propositional constraints.
+  - **THF Formulas:** In the Higher-Order Formula mode, click "THF Formulas Generator". The program automatically generates type declarations and ATP-friendly second-order THF formulas.
 - **Generating Theorems**
   1. Ensure all inputs are valid.
   2. Click "Theorem Generator".
@@ -323,3 +330,41 @@ In the Generator tab of the application, you can switch input modes through the 
   - A: Yes, both modes support nested functions, for example: `f(g(X), h(a, Y))`.
 - **Q: How do I export all generated theorems?**
   - A: Click the "Export" button, select "Export all pages" in the dialog box that appears, then select the export directory and file naming method, and click export.
+
+
+## Modal Logic Support
+
+When `"enable_modal_logic": true` is configured in `app_config.json`, the system enables support for Modal Logic. The default logic options in the UI are replaced with their modal equivalents:
+
+*   **Modal Propositional Logic**
+    *   **Literal**: Enter modal propositional literals separated by semicolons. Example: `[]p; <>q; ~[]r; ~<>s`
+    *   **Formula**: Enter modal propositional formulas. Example: `([]p & <>q) => ~[]r`
+*   **Modal First-Order Logic**
+    *   **Literal**: Enter modal literals containing variables and constants. Example: `[]p(X); ~<>q(f(Y))`
+    *   **Formula**: Enter modal formulas with quantifiers. Example: `![X]: ([]p(X) => <>q(X))`
+*   **Modal Higher-Order Logic (THF)**
+    *   **Literal**: Higher-order literals using the shared notation. Example: `[]p(a); ~<>q(f(X))`
+    *   **Formula**: Modal inputs featuring higher-order type declarations and functions.
+
+**Notes**:
+*   The necessity operator is represented by `[]` (Box), and the possibility operator by `<>` (Diamond).
+*   Modal operators can be immediately preceded by the negation symbol `~`, e.g., `~[]p` and `~<>p`.
+*   All generated TPTP file outputs will preserve the `[]` and `<>` notation for modal logic.
+
+### Launching & Distributing Modal Logic Version
+
+1. **Direct Launch & Testing**
+   * Edit `app_config.json` in the root directory and ensure `"enable_modal_logic": true` is included.
+   * Run the application:
+     ```bash
+     python -m app.main
+     ```
+   * The application UI will automatically switch to modal logic tabs (Modal Propositional, Modal First-Order, Modal Higher-Order).
+
+2. **Packaging & Distribution**
+   * When packaging using the build script, add the `--modal` flag. For example, to package a version using Version 2 icon (`resources/icon2.png`):
+     ```bash
+     python build_final_pyarmor.py --version 2 --modal
+     ```
+   * The build script will automatically inject `"enable_modal_logic": true` into `app_config.json` and bind the Version 2 icon into the executable.
+
